@@ -192,24 +192,44 @@ Les captures d'écran des principales interfaces sont intégrées automatiquemen
 <img src="docs/screenshots/Acceuil.png" alt="Acceuil" width="100%">
 </td>
 <td width="50%" align="center" valign="top">
-<strong>Analysis Result</strong><br><br>
-<img src="docs/screenshots/analysis_result.png" alt="Analysis Result" width="100%">
+<strong>Alerts</strong><br><br>
+<img src="docs/screenshots/alerts.png" alt="Alerts" width="100%">
 </td>
 </tr>
 <tr>
+<td width="50%" align="center" valign="top">
+<strong>Analysis Result</strong><br><br>
+<img src="docs/screenshots/analysis_result.png" alt="Analysis Result" width="100%">
+</td>
 <td width="50%" align="center" valign="top">
 <strong>Dashboard</strong><br><br>
 <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="100%">
 </td>
+</tr>
+<tr>
 <td width="50%" align="center" valign="top">
-<strong>Investigation</strong><br><br>
-<img src="docs/screenshots/investigation.png" alt="Investigation" width="100%">
+<strong>Example Report</strong><br><br>
+<img src="docs/screenshots/example_report.png" alt="Example Report" width="100%">
+</td>
+<td width="50%" align="center" valign="top">
+<strong>In Depth Analysis</strong><br><br>
+<img src="docs/screenshots/In-Depth Analysis.png" alt="In Depth Analysis" width="100%">
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="top">
+<strong>Investigation</strong><br><br>
+<img src="docs/screenshots/investigation.png" alt="Investigation" width="100%">
+</td>
+<td width="50%" align="center" valign="top">
 <strong>Ioc Graph</strong><br><br>
 <img src="docs/screenshots/ioc_graph.png" alt="Ioc Graph" width="100%">
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>Monitoring</strong><br><br>
+<img src="docs/screenshots/Monitoring.png" alt="Monitoring" width="100%">
 </td>
 <td width="50%" align="center" valign="top">
 <strong>Report</strong><br><br>

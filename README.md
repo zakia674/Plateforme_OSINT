@@ -395,4 +395,4 @@ Plateforme_OSINT/
 
 ---
 
-\<p align="center">   \<strong>Plateforme intelligente de Threat Intelligence basée sur l'OSINT et le Machine Learning.\</strong> \</p>
+

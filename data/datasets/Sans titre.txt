@@ -1,0 +1,9 @@
+| API        |  IP | Domaine | Pourquoi ?                                    |
+| ---------- | :-: | :-----: | --------------------------------------------- |
+| ThreatFox  |  ✅  |    ✅    | IOC (IP, domaines, URL...)                    |
+| VirusTotal |  ✅  |    ✅    | Analyse IP, domaines, URL, fichiers           |
+| AbuseIPDB  |  ✅  |    ❌    | Réputation des **adresses IP** uniquement     |
+| Shodan     |  ✅  |    ❌    | Scanne les **machines connectées à Internet** |
+| WHOIS      |  ❌  |    ✅    | Informations d'enregistrement d'un domaine    |
+| Tranco     |  ❌  |    ✅    | Liste de domaines populaires                  |
+| Censys     |  ✅  |    ✅    | Services Internet et certificats              |

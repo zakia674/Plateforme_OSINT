@@ -1,0 +1,67 @@
+{
+  "config_A": {
+    "n_features": 65,
+    "accuracy": 0.8589,
+    "precision": 0.9111,
+    "recall": 0.8131,
+    "f1": 0.8593,
+    "roc_auc": 0.9239,
+    "balanced_accuracy": 0.8618
+  },
+  "config_B": {
+    "n_features": 13,
+    "accuracy": 0.8467,
+    "precision": 0.9123,
+    "recall": 0.7863,
+    "f1": 0.8446,
+    "roc_auc": 0.9108,
+    "balanced_accuracy": 0.8505
+  },
+  "delta": {
+    "roc_auc": -0.0131,
+    "f1": -0.0147,
+    "recall": -0.0268,
+    "balanced_accuracy": -0.0113,
+    "precision": 0.0012,
+    "accuracy": -0.0122
+  },
+  "cv_A": {
+    "auc_mean": 0.9199,
+    "auc_std": 0.0037,
+    "f1_mean": 0.8495,
+    "f1_std": 0.0052,
+    "ba_mean": 0.8531,
+    "ba_std": 0.0049
+  },
+  "cv_B": {
+    "auc_mean": 0.9046,
+    "auc_std": 0.0034,
+    "f1_mean": 0.8316,
+    "f1_std": 0.0063,
+    "ba_mean": 0.8389,
+    "ba_std": 0.0047
+  },
+  "imp_tld_total": 0.1452,
+  "imp_tld_pct": 14.52,
+  "imp_num_total": 0.8548,
+  "imp_num_pct": 85.48,
+  "top15": {
+    "num_digits": 0.1558,
+    "num_subdomains": 0.1296,
+    "num_dots": 0.1284,
+    "max_digit_sequence": 0.1258,
+    "entropy_total": 0.0994,
+    "len_total": 0.0797,
+    "entropy_hostname": 0.0382,
+    "max_subdomain_length": 0.0376,
+    "len_hostname": 0.0349,
+    "tld_xyz": 0.0238,
+    "num_hyphens": 0.0136,
+    "tld_com": 0.012,
+    "tld_uk": 0.0101,
+    "tld_other": 0.0085,
+    "has_suspicious_keyword": 0.0077
+  },
+  "decision": "TLD KEEP",
+  "justification": "La suppression du TLD entra\u00eene une baisse significative : \u0394AUC=-0.0131, \u0394F1=-0.0147. Le TLD apporte 14.52% de l'importance totale. Il doit \u00eatre conserv\u00e9 dans la configuration finale."
+}

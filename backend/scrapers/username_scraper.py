@@ -1,59 +1,75 @@
 """
 Username OSINT Scraper
-Uses: Sherlock, Maigret (find social media accounts by username)
+Uses: Sherlock (find social media accounts by username)
 """
+import re
 import subprocess
 import json
 from typing import Dict, Any, List
-from scrapers.base_scraper import BaseScraper
+from backend.scrapers.base_scraper import BaseScraper
+
+# Regex : username valide = alphanumérique + tirets/underscores/points, sans espace
+_VALID_USERNAME_RE = re.compile(r'^[a-zA-Z0-9._\-]{1,64}$')
+
+
+def _is_valid_username(username: str) -> bool:
+    """
+    Retourne True si le username est exploitable par Sherlock.
+    Règles : pas d'espace, pas de caractères spéciaux hors . _ -
+    """
+    return bool(_VALID_USERNAME_RE.match(username.strip()))
 
 
 class UsernameScraper(BaseScraper):
     """Scraper pour trouver tous les comptes d'un username"""
 
     def __init__(self):
-        super().__init__({'rate_limit': 0.5})  # Lent, beaucoup de requêtes
+        super().__init__({'rate_limit': 0.5})
 
     async def scrape(self, username: str) -> Dict[str, Any]:
         """
-        Trouve tous les comptes sociaux d'un username
-
-        Args:
-            username: Le pseudo à rechercher
-
-        Returns:
-            Dict avec tous les comptes trouvés
+        Trouve tous les comptes sociaux d'un username.
+        Retourne immédiatement si le username est invalide — sans lancer Sherlock.
         """
-        results = {
-            'username': username,
-            'sherlock_results': await self._run_sherlock(username),
-            'manual_checks': self._check_popular_platforms(username)
-        }
+        # P0 : validation avant tout traitement
+        if not _is_valid_username(username):
+            return {
+                'username': username,
+                'input_valid': False,
+                'input_error': (
+                    f"Le nom d'utilisateur « {username} » contient des caractères invalides "
+                    "(espaces ou caractères spéciaux non supportés). "
+                    "Un username valide ne contient que des lettres, chiffres, tirets, underscores ou points."
+                ),
+                'sherlock_results': {'success': False, 'error': 'invalid_input'},
+                'manual_checks': {},
+            }
 
-        return results
+        return {
+            'username': username,
+            'input_valid': True,
+            'sherlock_results': await self._run_sherlock(username),
+            'manual_checks': self._check_popular_platforms(username),
+        }
 
     async def _run_sherlock(self, username: str) -> Dict:
         """
-        Lance Sherlock pour trouver le username sur 300+ sites
-
-        Installation: pip install sherlock-project
+        Lance Sherlock pour trouver le username sur 300+ sites.
+        Distingue explicitement : succès avec résultats, succès sans résultats,
+        échec Sherlock, Sherlock non installé, timeout.
         """
         try:
-            # Lancer Sherlock
             result = subprocess.run(
                 ['sherlock', username, '--json', '--timeout', '10', '--print-found'],
                 capture_output=True,
                 text=True,
-                timeout=300  # 5 minutes max
+                timeout=300
             )
 
             if result.returncode == 0:
-                # Parser la sortie JSON
                 try:
-                    # Sherlock output peut avoir du texte avant le JSON
                     output_lines = result.stdout.strip().split('\n')
                     json_line = None
-
                     for line in output_lines:
                         if line.startswith('{'):
                             json_line = line
@@ -64,50 +80,54 @@ class UsernameScraper(BaseScraper):
                         return {
                             'found_count': len(data),
                             'accounts': data,
-                            'success': True
+                            'success': True,
+                            'scan_status': 'completed',
                         }
 
                 except json.JSONDecodeError:
-                    # Si le JSON parse échoue, parser manuellement
                     accounts_found = []
                     for line in result.stdout.split('\n'):
                         if '[+]' in line or '✓' in line:
                             accounts_found.append(line.strip())
-
                     return {
                         'found_count': len(accounts_found),
                         'accounts': accounts_found,
                         'success': True,
-                        'raw_output': result.stdout
+                        'scan_status': 'completed',
                     }
 
+            # returncode != 0 → Sherlock a échoué
             return {
-                'error': 'Sherlock failed',
-                'stderr': result.stderr,
-                'success': False
+                'error': 'Sherlock exited with non-zero status',
+                'stderr': result.stderr[:500] if result.stderr else '',
+                'success': False,
+                'scan_status': 'failed',
             }
 
         except FileNotFoundError:
             return {
-                'error': 'Sherlock not installed. Install with: pip install sherlock-project',
-                'success': False
+                'error': 'Sherlock not installed',
+                'success': False,
+                'scan_status': 'not_installed',
             }
         except subprocess.TimeoutExpired:
             return {
                 'error': 'Sherlock timeout (5 min exceeded)',
-                'success': False
+                'success': False,
+                'scan_status': 'timeout',
             }
         except Exception as e:
             return {
                 'error': str(e),
-                'success': False
+                'success': False,
+                'scan_status': 'error',
             }
 
     def _check_popular_platforms(self, username: str) -> Dict:
         """
-        Génère les URLs potentielles pour les plateformes populaires
-
-        Note: Ces URLs ne sont pas vérifiées, juste générées
+        Génère les URLs CANDIDATES pour les plateformes populaires.
+        Ces URLs ne sont PAS vérifiées — templates uniquement.
+        Ne jamais les compter comme comptes confirmés.
         """
         platforms = {
             'Twitter': f'https://twitter.com/{username}',
@@ -123,58 +143,97 @@ class UsernameScraper(BaseScraper):
             'Pinterest': f'https://pinterest.com/{username}',
             'Snapchat': f'https://snapchat.com/add/{username}',
             'Telegram': f'https://t.me/{username}',
-            'Discord': f'{username}#????',  # Discord needs discriminator
             'Spotify': f'https://open.spotify.com/user/{username}',
             'SoundCloud': f'https://soundcloud.com/{username}',
-            'Vimeo': f'https://vimeo.com/{username}',
-            'Behance': f'https://behance.net/{username}',
-            'Dribbble': f'https://dribbble.com/{username}',
-            'DeviantArt': f'https://deviantart.com/{username}',
-            'Flickr': f'https://flickr.com/people/{username}',
             'Steam': f'https://steamcommunity.com/id/{username}',
-            'Xbox': f'https://account.xbox.com/profile?gamertag={username}',
-            'PlayStation': f'https://psnprofiles.com/{username}',
         }
-
         return {
             'count': len(platforms),
             'urls': platforms,
-            'note': 'URLs générées (non vérifiées). Utilisez Sherlock pour vérification.'
+            'note': 'URLs potentielles — non vérifiées. Utilisez Sherlock pour confirmation.',
         }
 
     def parse(self, raw_data: Dict) -> Dict[str, Any]:
-        """Parse les résultats username"""
-        username = raw_data.get('username')
-        sherlock = raw_data.get('sherlock_results', {})
-        manual = raw_data.get('manual_checks', {})
+        """
+        Parse les résultats username.
 
-        # Compilation des résultats
-        accounts_found = []
+        Distingue strictement :
+          - input invalide → scan_status=invalid_input, risk_score=None
+          - Sherlock non installé / timeout / erreur → scan_status=unavailable, risk_score=None
+          - Scan réussi + 0 compte → scan_status=completed, risk_score=0
+          - Scan réussi + N comptes → scan_status=completed, risk_score basé sur N
 
-        if sherlock.get('success'):
-            if isinstance(sherlock.get('accounts'), dict):
-                # Format JSON de Sherlock
-                for platform, data in sherlock['accounts'].items():
-                    accounts_found.append({
-                        'platform': platform,
-                        'url': data if isinstance(data, str) else data.get('url_user'),
-                        'verified': True
-                    })
-            elif isinstance(sherlock.get('accounts'), list):
-                # Format texte parsé
-                for line in sherlock['accounts']:
-                    accounts_found.append({
-                        'platform': line.split(':')[0].replace('[+]', '').strip(),
-                        'info': line,
-                        'verified': True
-                    })
+        Règle fondamentale : scan échoué ≠ 0 compte. Ne jamais retourner LOW
+        lorsque les données sont indisponibles.
+        """
+        username  = raw_data.get('username')
+        sherlock  = raw_data.get('sherlock_results', {})
+        manual    = raw_data.get('manual_checks', {})
 
-        # Score basé sur le nombre de comptes trouvés
+        # Cas 1 : username invalide — arrêt immédiat
+        if not raw_data.get('input_valid', True):
+            return {
+                'username':          username,
+                'scan_status':       'invalid_input',
+                'input_error':       raw_data.get('input_error'),
+                'accounts_found':    None,
+                'verified_accounts': [],
+                'potential_urls':    {},
+                'sherlock_success':  False,
+                'risk_score':        None,
+                'risk_level':        None,
+                'summary':           f"Username invalide : {raw_data.get('input_error', '')}",
+            }
+
+        scan_status = sherlock.get('scan_status', 'error')
+
+        # Cas 2 : Sherlock indisponible ou échoué → données insuffisantes
+        if not sherlock.get('success', False):
+            reason = {
+                'not_installed': 'Sherlock non installé',
+                'timeout':       'Timeout Sherlock (> 5 min)',
+                'failed':        'Sherlock a retourné une erreur',
+                'invalid_input': 'Username invalide',
+            }.get(scan_status, 'Sherlock indisponible')
+            return {
+                'username':          username,
+                'scan_status':       'unavailable',
+                'sherlock_error':    sherlock.get('error', reason),
+                'sherlock_reason':   reason,
+                'accounts_found':    None,   # None = inconnu, pas 0
+                'verified_accounts': [],
+                # Les potential_urls sont générées UNIQUEMENT si le username est valide
+                # Étiquetées explicitement "non vérifiées"
+                'potential_urls':    manual.get('urls', {}),
+                'potential_urls_label': 'URLs potentielles — non vérifiées',
+                'sherlock_success':  False,
+                'risk_score':        None,   # Ne jamais retourner 0 sur échec
+                'risk_level':        None,
+                'summary':           f"Scan Sherlock indisponible ({reason}) — résultat non fiable",
+            }
+
+        # Cas 3 : Scan réussi — compiler uniquement les comptes confirmés par Sherlock
+        verified_accounts = []
+        if isinstance(sherlock.get('accounts'), dict):
+            for platform, data in sherlock['accounts'].items():
+                verified_accounts.append({
+                    'platform': platform,
+                    'url':      data if isinstance(data, str) else data.get('url_user'),
+                    'verified': True,
+                })
+        elif isinstance(sherlock.get('accounts'), list):
+            for line in sherlock['accounts']:
+                verified_accounts.append({
+                    'platform': line.split(':')[0].replace('[+]', '').strip(),
+                    'info':     line,
+                    'verified': True,
+                })
+
+        account_count = len(verified_accounts)
+
+        # Score uniquement sur scan réussi
+        # 0 compte confirmé = LOW (scan OK, rien trouvé) — valide et distinct de UNKNOWN
         risk_score = 0.0
-        account_count = len(accounts_found)
-
-        # Beaucoup de comptes = personne active en ligne (pas forcément risque)
-        # Mais peut indiquer une large surface d'attaque
         if account_count > 50:
             risk_score = 30
         elif account_count > 20:
@@ -182,29 +241,29 @@ class UsernameScraper(BaseScraper):
         elif account_count > 10:
             risk_score = 10
 
-        parsed = {
-            'username': username,
-            'accounts_found': account_count,
-            'verified_accounts': accounts_found,
-            'potential_urls': manual.get('urls', {}),
-            'sherlock_success': sherlock.get('success', False),
-            'risk_score': risk_score,
-            'risk_level': self._get_risk_level(risk_score),
-            'summary': f"{account_count} comptes trouvés pour '{username}'"
+        return {
+            'username':          username,
+            'scan_status':       'completed',
+            'accounts_found':    account_count,    # comptes CONFIRMÉS uniquement
+            'verified_accounts': verified_accounts,
+            # potential_urls = templates non vérifiés — jamais comptés dans accounts_found
+            'potential_urls':    manual.get('urls', {}),
+            'potential_urls_label': 'URLs potentielles — non vérifiées',
+            'sherlock_success':  True,
+            'risk_score':        risk_score,
+            'risk_level':        self._get_risk_level(risk_score),
+            'summary':           (
+                f"{account_count} compte(s) confirmé(s) pour « {username} »"
+                if account_count > 0 else
+                f"Aucun compte confirmé pour « {username} » (scan complet)"
+            ),
         }
 
-        return parsed
-
     def _get_risk_level(self, score: float) -> str:
-        """Convertit le score en niveau de risque"""
-        if score >= 75:
-            return 'critical'
-        elif score >= 50:
-            return 'high'
-        elif score >= 25:
-            return 'medium'
-        else:
-            return 'low'
+        if score >= 75: return 'critical'
+        if score >= 50: return 'high'
+        if score >= 25: return 'medium'
+        return 'low'
 
 
 # Test

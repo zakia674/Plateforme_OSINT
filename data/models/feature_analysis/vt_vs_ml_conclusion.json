@@ -1,0 +1,17 @@
+{
+  "vt_rule": {
+    "F1_macro": 0.8664,
+    "ROC_AUC": 0.8873,
+    "FP": 4,
+    "FN": 35
+  },
+  "best_ml": {
+    "F1_macro": 0.9896,
+    "ROC_AUC": 0.9997,
+    "FP": 1,
+    "FN": 2
+  },
+  "delta_F1_macro": 0.1232,
+  "n_vt_nan": 74,
+  "n_malicious_vt_zero": 1
+}

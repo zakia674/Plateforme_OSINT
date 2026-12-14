@@ -1,0 +1,7 @@
+feature,LGBM_importance
+vt_malicious,406
+vt_suspicious,219
+domain_age_days,1044
+ports_open_count,123
+abuse_score,151
+abuse_reports,205

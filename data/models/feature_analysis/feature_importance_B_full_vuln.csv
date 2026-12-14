@@ -1,0 +1,13 @@
+feature,RF_gini,RF_perm_auc
+vt_suspicious,0.3475,0.135
+vt_malicious,0.325,0.0887
+domain_age_days,0.2471,0.0638
+country_enc,0.0553,0.0022
+ports_open_count,0.0098,0.0001
+abuse_score,0.0058,0.0002
+abuse_reports,0.0045,0.0038
+max_cvss,0.0021,0.0001
+vulnerability_count,0.0018,0.0002
+has_known_exploited_vulnerability_bin,0.0007,-0.0
+kev_count,0.0004,-0.0
+recently_created,0.0,0.0

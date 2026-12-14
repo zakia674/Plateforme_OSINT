@@ -1,0 +1,72 @@
+{
+  "features_used": [
+    "vt_malicious",
+    "vt_suspicious",
+    "domain_age_days",
+    "ports_open_count",
+    "abuse_score",
+    "abuse_reports"
+  ],
+  "n_features": 6,
+  "split": {
+    "train": 1367,
+    "val": 293,
+    "test": 292
+  },
+  "auroc_univarie": {
+    "vt_suspicious": 0.9389,
+    "vt_malicious": 0.9232,
+    "domain_age_days": 0.8927,
+    "ports_open_count": 0.5911,
+    "abuse_score": 0.5704,
+    "abuse_reports": 0.5463
+  },
+  "metrics": [
+    {
+      "model": "RF",
+      "Accuracy": 0.9897,
+      "Precision_macro": 0.9891,
+      "Recall_macro": 0.99,
+      "F1_macro": 0.9896,
+      "Precision_lbl1": 0.9939,
+      "Recall_lbl1": 0.9879,
+      "F1_lbl1": 0.9909,
+      "Precision_lbl0": 0.9844,
+      "Recall_lbl0": 0.9921,
+      "F1_lbl0": 0.9882,
+      "ROC_AUC": 0.9984,
+      "Avg_Precision": 0.9989,
+      "TN": 126,
+      "FP": 1,
+      "FN": 2,
+      "TP": 163
+    },
+    {
+      "model": "XGB",
+      "Accuracy": 0.9897,
+      "Precision_macro": 0.9891,
+      "Recall_macro": 0.99,
+      "F1_macro": 0.9896,
+      "Precision_lbl1": 0.9939,
+      "Recall_lbl1": 0.9879,
+      "F1_lbl1": 0.9909,
+      "Precision_lbl0": 0.9844,
+      "Recall_lbl0": 0.9921,
+      "F1_lbl0": 0.9882,
+      "ROC_AUC": 0.9997,
+      "Avg_Precision": 0.9997,
+      "TN": 126,
+      "FP": 1,
+      "FN": 2,
+      "TP": 163
+    }
+  ],
+  "feature_importance_rf_perm": {
+    "vt_suspicious": 0.1303,
+    "vt_malicious": 0.12856,
+    "domain_age_days": 0.11424,
+    "abuse_reports": 0.00434,
+    "ports_open_count": 0.00049,
+    "abuse_score": 0.0002
+  }
+}

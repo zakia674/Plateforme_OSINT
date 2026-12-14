@@ -1,0 +1,15 @@
+feature,null_global_%,null_label0_%,null_label1_%,diff_abs_%,proxy_risk_absence
+domain_age_days,61.8,47.6,72.6,25.0,MODÉRÉ
+recently_created,53.2,43.6,60.6,17.0,faible
+ports_open_count,86.6,93.8,81.0,12.7,faible
+abuse_score,72.4,79.2,67.2,12.0,faible
+abuse_reports,72.4,79.2,67.2,12.0,faible
+vt_malicious,23.2,28.3,19.3,9.1,faible
+vt_suspicious,23.2,28.3,19.3,9.1,faible
+vulnerability_count,97.0,100.0,94.7,5.3,faible
+has_known_exploited_vulnerability_bin,97.0,100.0,94.7,5.3,faible
+kev_count,97.0,100.0,94.7,5.3,faible
+average_cvss,97.1,100.0,94.9,5.1,faible
+max_cvss,97.1,100.0,94.9,5.1,faible
+high_vulnerability_count,97.1,100.0,94.9,5.1,faible
+critical_vulnerability_count,97.1,100.0,94.9,5.1,faible

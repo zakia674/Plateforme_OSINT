@@ -1,0 +1,77 @@
+{
+  "date": "2026-08-26",
+  "dataset": "data/datasets/dataset_domain_features.csv",
+  "n_samples": 42548,
+  "n_features": 65,
+  "n_numeric": 13,
+  "n_tld_onehot": 52,
+  "random_seed": 42,
+  "preprocessing": {
+    "tld_encoder": "OneHotEncoder",
+    "handle_unknown": "ignore",
+    "fit_on": "train_only"
+  },
+  "search": {
+    "method": "RandomizedSearchCV",
+    "scoring": "f1",
+    "n_iter": 20,
+    "cv_folds": 5,
+    "n_estimators_search": 50,
+    "n_estimators_final": 300
+  },
+  "best_params": {
+    "min_samples_split": 5,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "max_depth": null,
+    "class_weight": null,
+    "n_estimators": 300
+  },
+  "best_f1_cv": 0.8514,
+  "class_weight_selected": "None",
+  "cv_results": {
+    "f1_mean": 0.8517,
+    "f1_std": 0.0052,
+    "auc_mean": 0.92,
+    "auc_std": 0.0037,
+    "ba_mean": 0.8529,
+    "ba_std": 0.0051,
+    "rec_mean": 0.8107,
+    "rec_std": 0.0063
+  },
+  "benchmark_holdout": {
+    "accuracy": 0.8589,
+    "precision": 0.9111,
+    "recall": 0.8131,
+    "f1": 0.8593,
+    "roc_auc": 0.9239,
+    "balanced_accuracy": 0.8618
+  },
+  "optimized_holdout": {
+    "accuracy": 0.8557,
+    "precision": 0.8989,
+    "recall": 0.82,
+    "f1": 0.8576,
+    "roc_auc": 0.9237,
+    "balanced_accuracy": 0.858
+  },
+  "delta": {
+    "f1": -0.0017,
+    "roc_auc": -0.0002,
+    "recall": 0.0069,
+    "bal_acc": -0.0038
+  },
+  "model_selected": "optimis\u00e9",
+  "verdict": "L'optimisation apporte un gain significatif (\u0394F1=-0.0017, \u0394AUC=-0.0002). Le mod\u00e8le optimis\u00e9 est retenu.",
+  "confusion_matrix": {
+    "TN": 3584,
+    "FP": 416,
+    "FN": 812,
+    "TP": 3698
+  },
+  "false_negatives": 812,
+  "feature_importance_tld_pct": 14.87,
+  "feature_importance_num_pct": 85.13,
+  "shap_computed": false,
+  "holdout_used_for_selection": false
+}

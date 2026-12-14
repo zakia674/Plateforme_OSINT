@@ -1,0 +1,15 @@
+{
+  "cv_auc_mean": 0.9748,
+  "cv_auc_std": 0.0215,
+  "cv_auc_folds": [
+    0.9828,
+    0.9786,
+    0.9785,
+    0.9347,
+    0.9994
+  ],
+  "dummy_auc_mean": 0.5365,
+  "shuffled_auc_mean": 0.4809,
+  "n_false_positives": 4,
+  "n_false_negatives": 3
+}

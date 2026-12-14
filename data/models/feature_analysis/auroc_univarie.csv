@@ -1,0 +1,7 @@
+feature,n_available,pct_available_%,auroc_univarie,signal
+vt_suspicious,1500,76.8,0.9389,fort
+vt_malicious,1500,76.8,0.9232,fort
+domain_age_days,740,37.9,0.8927,fort
+ports_open_count,259,13.3,0.5911,faible
+abuse_score,538,27.6,0.5704,faible
+abuse_reports,538,27.6,0.5463,faible

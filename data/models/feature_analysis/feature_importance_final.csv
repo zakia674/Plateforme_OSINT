@@ -1,0 +1,7 @@
+feature,RF_gini,RF_perm_mean,RF_perm_std,XGB_gain
+vt_suspicious,0.34057,0.1303,0.01478,0.62855
+vt_malicious,0.337,0.12856,0.01136,0.22227
+domain_age_days,0.30026,0.11424,0.01096,0.07506
+abuse_reports,0.00476,0.00434,0.00142,0.02431
+ports_open_count,0.01067,0.00049,0.00032,0.01789
+abuse_score,0.00674,0.0002,7e-05,0.03192

@@ -1,0 +1,14 @@
+{
+  "threshold": 0.525,
+  "method": "F1-max sur pr\u00e9dictions OOF (StratifiedKFold 5)",
+  "f1_at_threshold": 0.9399742240752978,
+  "recall1": 0.9480843730206661,
+  "precision1": 0.9320016507265368,
+  "recall0": 0.9309411764705883,
+  "bacc": 0.9395127747456271,
+  "auc_oof": 0.987,
+  "ap_oof": 0.987,
+  "n_oof": 271778,
+  "n_folds": 5,
+  "holdout_used": false
+}

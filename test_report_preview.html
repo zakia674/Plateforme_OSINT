@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<title>Rapport OSINT — http://34.101.154.50/agenttesla/OGQ5YTll.exe</title>
+<style>
+/* ── Reset & Base ── */
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 12px;
+  background: #f5f6fa;
+  color: #1a1a2e;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.audit-header {
+  background: #1a2e5a;
+  padding: 18px 32px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.audit-header .breadcrumb {
+  font-size: 10px;
+  color: #90a4ae;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.audit-header h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #e3f2fd;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.audit-header .subtitle {
+  font-size: 10px;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+.score-badge {
+  background: #e67e22;
+  border-radius: 10px;
+  padding: 12px 18px;
+  text-align: center;
+  min-width: 90px;
+}
+.score-badge .score-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+.score-badge .score-lbl {
+  font-size: 9px;
+  color: rgba(255,255,255,.8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+
+/* ── META TABLE ── */
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-bottom: 2px solid #e8ecf4;
+}
+.meta-table td {
+  padding: 8px 20px;
+  font-size: 11px;
+  border-bottom: 1px solid #f0f2f8;
+}
+.meta-table td:first-child {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #607d8b;
+  width: 180px;
+  background: #f8faff;
+}
+.meta-table td:last-child { color: #1a1a2e; }
+
+/* ── SECTIONS ── */
+.body { padding: 0; }
+.section { margin: 0; }
+.section-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #1a2e5a;
+  padding: 12px 24px 8px;
+  border-top: 2px solid #1a2e5a;
+  background: #f8faff;
+  margin-top: 0;
+}
+
+/* ── SYNTHÈSE EXÉCUTIVE ── */
+.exec-box {
+  background: white;
+  border-left: 5px solid #e67e22;
+  padding: 14px 20px;
+  margin: 0 24px 16px;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.exec-score-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e67e22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+}
+.exec-score-circle .n { font-size: 18px; font-weight: 900; line-height:1; }
+.exec-score-circle .u { font-size: 8px; opacity: .8; }
+.exec-box .exec-text { flex: 1; }
+.exec-box .exec-verdict {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e67e22;
+  margin-bottom: 4px;
+}
+.exec-box .exec-sub { font-size: 10.5px; color: #607d8b; line-height: 1.5; }
+
+/* ── DEUX COLONNES POINTS FORTS/FAIBLES ── */
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 0 24px 16px;
+  border: 1px solid #e8ecf4;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.two-cols .col { padding: 12px 16px; background: white; }
+.two-cols .col:first-child { border-right: 1px solid #e8ecf4; }
+.two-cols .col-title {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #607d8b;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.two-cols .col-title.ok  { color: #27ae60; }
+.two-cols .col-title.bad { color: #c0392b; }
+.two-cols ul { list-style: none; padding: 0; }
+.two-cols ul li {
+  padding: 3px 0;
+  font-size: 11px;
+  color: #37474f;
+  border-bottom: 1px solid #f0f2f8;
+}
+.two-cols ul li:last-child { border-bottom: none; }
+
+/* ── BLOC INFO ── */
+.info-block {
+  background: #e8f4fd;
+  border-left: 3px solid #1565c0;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #1a2e4a;
+  margin: 0 24px 16px;
+}
+.warn-block {
+  background: #fef6ec;
+  border-left: 3px solid #e67e22;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #4a2010;
+  margin: 0 24px 16px;
+}
+.danger-block {
+  background: #fdf2f2;
+  border-left: 3px solid #c0392b;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #4a0f0f;
+  margin: 0 24px 16px;
+}
+.ok-block {
+  background: #edfaf3;
+  border-left: 3px solid #27ae60;
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #0f3a1f;
+  margin: 0 24px 16px;
+}
+
+/* ── BARRES CONFORMITÉ ── */
+.bar-row { margin: 0 24px 10px; display: flex; align-items: center; gap: 12px; }
+.bar-label { font-size: 11px; font-weight: 600; color: #37474f; width: 160px; flex-shrink:0; }
+.bar-track { flex: 1; background: #e8ecf4; border-radius: 4px; height: 10px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-value { font-size: 11px; font-weight: 700; width: 50px; text-align: right; color: #1a2e5a; }
+
+/* ── TABLEAU GÉNÉRAL ── */
+.rpt-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.rpt-table thead tr {
+  background: #1a2e5a;
+  color: white;
+}
+.rpt-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.rpt-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: middle;
+}
+.rpt-table tr:nth-child(even) td { background: #f8faff; }
+.rpt-table tr:last-child td { border-bottom: none; }
+
+/* ── BADGE NIVEAU ── */
+.lvl-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: white;
+}
+.lvl-CRITICAL { background: #c0392b; }
+.lvl-HIGH     { background: #e67e22; }
+.lvl-MEDIUM   { background: #f39c12; color: #1a1a2e; }
+.lvl-LOW      { background: #27ae60; }
+.lvl-UNKNOWN  { background: #7f8c8d; }
+
+/* ── PLAN ACTION ── */
+.action-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.action-table th {
+  text-align: left;
+  padding: 8px 12px;
+  background: #1a2e5a;
+  color: white;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.action-table td { padding: 9px 12px; border-bottom: 1px solid #f0f2f5; vertical-align: top; }
+.action-table tr:nth-child(even) td { background: #f8faff; }
+
+/* ── GRAPHE IOC ── */
+.ioc-wrap { padding: 0 24px 16px; background: white; overflow-x: auto; }
+
+/* ── MATRICE RISQUE ── */
+.matrix-wrap { padding: 0 24px 20px; background: white; overflow-x: auto; }
+
+/* ── FOOTER ── */
+.rpt-footer {
+  background: #1a2e5a;
+  padding: 10px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 20px;
+}
+.rpt-footer b { color: #90a4ae; }
+
+/* ── IMG ── */
+img { max-width: 100%; display: block; border-radius: 4px; }
+
+.section-body { padding: 16px 24px; background: white; }
+
+.page-break { page-break-before: always; }
+</style>
+</head><body>
+
+<!-- ════ HEADER ════ -->
+<div class="audit-header">
+  <div>
+    <div class="breadcrumb">OSINT Platform → Threat Report</div>
+    <h1>Rapport d'Analyse de Menace</h1>
+    <div class="subtitle">Analyse individuelle · URL · 2026-09-23</div>
+  </div>
+  <div class="score-badge">
+    <div class="score-num">99.8</div>
+    <div class="score-lbl">Score global</div>
+  </div>
+</div>
+
+<!-- ════ META ════ -->
+<table class="meta-table">
+  <tr><td>CIBLE ANALYSÉE</td><td><b style="font-family:monospace">http://34.101.154.50/agenttesla/OGQ5YTll.exe</b></td></tr>
+  <tr><td>TYPE</td><td>URL</td></tr>
+  <tr><td>NIVEAU DE RISQUE</td><td><span class="lvl-badge lvl-HIGH">ÉLEVÉ</span></td></tr>
+  <tr><td>DATE D'ANALYSE</td><td>2026-09-23</td></tr>
+  <tr><td>DATE DU RAPPORT</td><td>2026-09-24 15:12 UTC</td></tr>
+  <tr><td>SOURCES OSINT</td><td>1 source(s) consultée(s)</td></tr>
+  <tr><td>SIGNAUX DÉTECTÉS</td><td>0 indicateur(s) actif(s)</td></tr>
+</table>
+
+<div class="body">
+
+<!-- ════ SYNTHÈSE EXÉCUTIVE ════ -->
+<div class="section">
+  <div class="section-title">Synthèse Exécutive</div>
+  <div class="section-body" style="padding:16px 24px 12px">
+    <div class="exec-box" style="margin:0 0 14px">
+      <div class="exec-score-circle">
+        <div class="n">99.8</div>
+        <div class="u">/100</div>
+      </div>
+      <div class="exec-text">
+        <div class="exec-verdict">Risque élevé — investigation prioritaire sous 24–48h</div>
+        <div class="exec-sub">Cette cible (http://34.101.154.50/agenttesla/OGQ5YTll.exe) a été analysée et présente un niveau de risque ÉLEVÉ. Consultez les sections ci-dessous pour les détails.</div>
+      </div>
+    </div>
+
+    <!-- Barre score -->
+    <div class="bar-row" style="margin:0 0 12px">
+      <div class="bar-label">Score de risque global</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:100%;background:#e67e22"></div>
+      </div>
+      <div class="bar-value" style="color:#e67e22">99.8/100</div>
+    </div>
+
+    <!-- Points forts / faibles -->
+    <div class='two-cols'><div class='col'><div class='col-title ok'>✓ Signaux positifs</div><ul><li>✓ VirusTotal — aucun signal détecté</li></ul></div><div class='col'><div class='col-title bad'>⚠ Signaux d'alerte prioritaires</div><ul><li style='color:#90a4ae'>Aucune non-conformité critique détectée</li></ul></div></div>
+  </div>
+</div>
+
+<!-- ════ ANALYSE OSINT ════ -->
+<div class="section">
+  <div class="section-title">Analyse OSINT — Sources consultées</div>
+  <div class="section-body" style="padding:0">
+    <table class='rpt-table'><thead><tr><th>N°</th><th>Source</th><th>Verdict</th><th>Détail</th><th>Statut</th><th>Risque</th></tr></thead><tbody><tr><td style='color:#90a4ae;text-align:center'>1</td><td><b>VirusTotal</b></td><td><span class='src-nd'>— N/D</span></td><td style='color:#607d8b;max-width:200px'>—</td><td><span style='background:#edfaf3;color:#27ae60;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:10px'>Propre</span></td><td><span class='lvl-badge lvl-LOW'>Faible</span></td></tr></tbody></table>
+  </div>
+</div>
+
+<!-- ════ MACHINE LEARNING ════ -->
+<div class='section'><div class='section-title'>Modèle Machine Learning</div><div class='section-body'><div style='display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap'><div style='min-width:200px'><div style='margin-bottom:10px'><span style='font-size:10px;color:#607d8b;text-transform:uppercase'>Modèle</span><br><b style='font-size:12px'>XGBoost URL</b></div><div style='margin-bottom:10px'><span style='font-size:10px;color:#607d8b;text-transform:uppercase'>Probabilité</span><br><b style='font-size:20px;color:#c0392b'>99.8%</b></div><div><span style='font-size:10px;color:#607d8b;text-transform:uppercase'>Prédiction</span><br><span class='lvl-badge lvl-CRITICAL'>CRITIQUE</span></div></div><div style='flex:1'><div style='font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#607d8b;margin-bottom:8px'>Facteurs SHAP (contribution au score)</div><p style='color:#90a4ae;font-size:11px'>Données SHAP non disponibles.</p></div></div></div></div>
+
+<!-- ════ MATRICE DE RISQUE ════ -->
+<div class="section">
+  <div class="section-title">Matrice des Risques — Probabilité × Gravité</div>
+  <div class="matrix-wrap">
+    <div style='display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap'><div style='display:flex;align-items:center;gap:5px'><div style='width:12px;height:12px;background:#e74c3c;border-radius:2px'></div><span style='font-size:9px;color:#455a64'>Élevé</span></div><div style='display:flex;align-items:center;gap:5px'><div style='width:12px;height:12px;background:#f1c40f;border-radius:2px'></div><span style='font-size:9px;color:#455a64'>Moyen</span></div><div style='display:flex;align-items:center;gap:5px'><div style='width:12px;height:12px;background:#27ae60;border-radius:2px'></div><span style='font-size:9px;color:#455a64'>Faible</span></div></div><div style='display:flex;align-items:stretch;gap:0'><div style='writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;font-weight:700;color:#90a4ae;text-align:center;background:#1a2e5a;padding:8px 4px;letter-spacing:1px'>PROBABILITÉ</div><div style='flex:1'><table style='border-collapse:separate;border-spacing:3px;width:100%;background:#0d1b3e;border-radius:8px;padding:8px'><thead><tr><td style='background:#1a2e5a;padding:6px 8px;font-size:9px;color:#90a4ae;'><span style='color:#90a4ae;font-size:8px'>Prob. ↓ / Grav. →</span></td><td style='background:#1a2e5a;padding:8px 6px;font-size:8.5px;font-weight:700;color:#cbd5e1;text-align:center'>1 Négligeable</td><td style='background:#1a2e5a;padding:8px 6px;font-size:8.5px;font-weight:700;color:#cbd5e1;text-align:center'>2 Mineure</td><td style='background:#1a2e5a;padding:8px 6px;font-size:8.5px;font-weight:700;color:#cbd5e1;text-align:center'>3 Modérée</td><td style='background:#1a2e5a;padding:8px 6px;font-size:8.5px;font-weight:700;color:#cbd5e1;text-align:center'>4 Majeure</td><td style='background:#1a2e5a;padding:8px 6px;font-size:8.5px;font-weight:700;color:#cbd5e1;text-align:center'>5 Critique</td></tr></thead><tbody><tr><td style='background:#1a2e5a;padding:8px 10px;font-size:8.5px;font-weight:700;color:#cbd5e1;white-space:nowrap'>5 — Très probable</td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#f1c40f;color:#1a1a1a;width:100%;'>Moyen</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;'>Élevé</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;'>Élevé</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;'>Élevé</div></td></tr><tr><td style='background:#1a2e5a;padding:8px 10px;font-size:8.5px;font-weight:700;color:#cbd5e1;white-space:nowrap'>4 — Probable</td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#f1c40f;color:#1a1a1a;width:100%;'>Moyen</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#f1c40f;color:#1a1a1a;width:100%;'>Moyen</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;'>Élevé</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;'>Élevé</div></td></tr><tr><td style='background:#1a2e5a;padding:8px 10px;font-size:8.5px;font-weight:700;color:#cbd5e1;white-space:nowrap'>3 — Possible</td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#f1c40f;color:#1a1a1a;width:100%;'>Moyen</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;'>Élevé</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;'>Élevé</div></td></tr><tr><td style='background:#1a2e5a;padding:8px 10px;font-size:8.5px;font-weight:700;color:#cbd5e1;white-space:nowrap'>2 — Peu probable</td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#f1c40f;color:#1a1a1a;width:100%;'>Moyen</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#f1c40f;color:#1a1a1a;width:100%;'>Moyen</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#e74c3c;color:white;width:100%;box-shadow:0 0 0 3px white,0 0 0 5px #1565c0;transform:scale(1.08);position:relative;z-index:2;'>▶ Élevé</div></td></tr><tr><td style='background:#1a2e5a;padding:8px 10px;font-size:8.5px;font-weight:700;color:#cbd5e1;white-space:nowrap'>1 — Très peu probable</td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#27ae60;color:#1a1a1a;width:100%;'>Faible</div></td><td style='padding:3px'><div style='display:inline-block;text-align:center;font-size:8.5px;font-weight:700;padding:10px 6px;border-radius:4px;vertical-align:middle;background:#f1c40f;color:#1a1a1a;width:100%;'>Moyen</div></td></tr></tbody></table><div style='text-align:center;font-size:9px;font-weight:700;color:#90a4ae;letter-spacing:1px;margin-top:4px;background:#1a2e5a;padding:4px;border-radius:4px'>GRAVITÉ →</div></div></div><p style='font-size:9px;color:#90a4ae;margin-top:8px'>Position estimée ▶ — Score 99.8/100 · Niveau ÉLEVÉ · 0 signal(s) OSINT détecté(s)</p>
+  </div>
+</div>
+
+<!-- ════ GRAPHE IOC ════ -->
+
+
+<!-- ════ PLAN D'ACTION ════ -->
+<div class="section">
+  <div class="section-title">Plan d'Action Priorisé</div>
+  <div class="section-body" style="padding:0">
+    <p style='padding:16px;color:#90a4ae;font-size:11px'>Aucune action recommandée.</p>
+  </div>
+</div>
+
+<!-- ════ ALERTES ════ -->
+
+
+</div><!-- /body -->
+
+<div class="rpt-footer">
+  <span><b>OSINT Platform</b> · Rapport individuel · Lecture seule · Confidentiel</span>
+  <span>Généré le 2026-09-24 15:12 UTC</span>
+</div>
+</body></html>

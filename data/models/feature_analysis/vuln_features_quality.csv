@@ -1,0 +1,8 @@
+feature,n_available,pct_available_%,pct_avail_lbl0_%,pct_avail_lbl1_%,verdict
+vulnerability_count,61,3.1,0.0,5.5,INUTILISABLE — trop sparse
+critical_vulnerability_count,59,3.0,0.0,5.3,INUTILISABLE — trop sparse
+high_vulnerability_count,59,3.0,0.0,5.3,INUTILISABLE — trop sparse
+max_cvss,59,3.0,0.0,5.3,INUTILISABLE — trop sparse
+average_cvss,59,3.0,0.0,5.3,INUTILISABLE — trop sparse
+kev_count,61,3.1,0.0,5.5,INUTILISABLE — trop sparse
+has_known_exploited_vulnerability_bin,61,3.1,0.0,5.5,INUTILISABLE — trop sparse

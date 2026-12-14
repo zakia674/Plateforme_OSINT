@@ -1,0 +1,9 @@
+feature,RF_gini,RF_perm_auc
+vt_suspicious,0.3428,0.1314
+vt_malicious,0.3249,0.0967
+domain_age_days,0.239,0.0656
+country_enc,0.0671,0.0019
+ports_open_count,0.0116,0.0001
+abuse_score,0.0094,0.0002
+abuse_reports,0.0053,0.004
+recently_created,0.0,0.0

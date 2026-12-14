@@ -1,0 +1,15 @@
+feature,n_available,median_lbl0,median_lbl1,auroc_univarie,signal
+vt_suspicious,1500,0.0,2.0,0.9389,fort
+vt_malicious,1500,0.0,3.0,0.9232,fort
+domain_age_days,740,7891.5,363.0,0.8927,fort
+ports_open_count,259,2.0,2.0,0.5911,faible
+abuse_score,538,0.0,0.0,0.5704,faible
+abuse_reports,538,0.0,0.0,0.5463,faible
+recently_created,911,0.0,0.0,0.5023,faible
+vulnerability_count,61,NaN,10.0,0.5,faible
+critical_vulnerability_count,59,NaN,0.0,0.5,faible
+high_vulnerability_count,59,NaN,3.0,0.5,faible
+average_cvss,59,NaN,6.72,0.5,faible
+max_cvss,59,NaN,7.8,0.5,faible
+kev_count,61,NaN,1.0,0.5,faible
+has_known_exploited_vulnerability_bin,61,NaN,1.0,0.5,faible

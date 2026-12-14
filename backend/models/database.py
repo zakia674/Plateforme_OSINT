@@ -37,6 +37,6 @@ def init_db():
     """
     Initialise la base de données (crée toutes les tables)
     """
-    from models.models import Investigation, CollectedData, Alert
+    from backend.models.models import Investigation, CollectedData, Alert
     Base.metadata.create_all(bind=engine)
     print("✅ Database tables created successfully!")

@@ -8,8 +8,7 @@ from phonenumbers import geocoder, carrier, timezone
 import requests
 from typing import Dict, Any
 from dotenv import load_dotenv
-from scrapers.base_scraper import BaseScraper
-
+from backend.scrapers.base_scraper import BaseScraper
 load_dotenv()
 
 

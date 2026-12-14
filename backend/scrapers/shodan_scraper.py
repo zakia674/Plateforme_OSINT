@@ -2,11 +2,11 @@
 Shodan scraper - Scan IPs for open ports and vulnerabilities
 """
 import os
+import asyncio
 from typing import Dict, Any
 import shodan
 from dotenv import load_dotenv
-from scrapers.base_scraper import BaseScraper
-
+from backend.scrapers.base_scraper import BaseScraper
 load_dotenv()
 
 
@@ -24,18 +24,20 @@ class ShodanScraper(BaseScraper):
 
     async def scrape(self, ip_address: str) -> Dict[str, Any]:
         """
-        Récupère les informations Shodan pour une IP
-
-        Args:
-            ip_address: L'adresse IP à scanner
-
-        Returns:
-            Dict contenant les données brutes de Shodan
+        Récupère les informations Shodan pour une IP.
+        Exécuté dans un thread pour ne pas bloquer l'event loop asyncio.
         """
         try:
             await self.rate_limit_wait()
-            result = self.api.host(ip_address)
+            loop = asyncio.get_event_loop()
+            # run_in_executor + wait_for pour timeout strict même sur appel bloquant
+            result = await asyncio.wait_for(
+                loop.run_in_executor(None, self.api.host, ip_address),
+                timeout=15
+            )
             return result
+        except asyncio.TimeoutError:
+            return {'error': 'timeout', 'ip': ip_address}
         except shodan.APIError as e:
             return {'error': str(e), 'ip': ip_address}
 
@@ -60,6 +62,7 @@ class ShodanScraper(BaseScraper):
             'ip': raw_data.get('ip_str'),
             'organization': raw_data.get('org', 'Unknown'),
             'isp': raw_data.get('isp', 'Unknown'),
+            'asn': raw_data.get('asn'),           # ex: "AS60781" — utilisé pour same_asn
             'country': raw_data.get('country_name', 'Unknown'),
             'city': raw_data.get('city', 'Unknown'),
             'os': raw_data.get('os'),

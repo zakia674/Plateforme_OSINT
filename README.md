@@ -1,19 +1,5 @@
 # 🛡️ Plateforme intelligente de détection et d’analyse des cybermenaces
 
-\<p align="center">
-&#x20; \<strong>Une plateforme de Threat Intelligence combinant OSINT, Machine Learning et Intelligence Artificielle générative.\</strong>
-\</p>
-
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-Backend-blue?logo=python](https://img.shields.io/badge/Python-Backend-blue?logo=python)" />
-&#x20; \<img src="[https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi)" />
-&#x20; \<img src="[https://img.shields.io/badge/React-Frontend-61DAFB?logo=react](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react)" />
-&#x20; \<img src="[https://img.shields.io/badge/Machine%20Learning-XGBoost%20%7C%20ExtraTrees-orange](https://img.shields.io/badge/Machine%20Learning-XGBoost%20%7C%20ExtraTrees-orange)" />
-&#x20; \<img src="[https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql)" />
-\</p>
-
----
-
 ## 📌 Présentation du projet
 
 Ce projet consiste à concevoir et développer une plateforme intelligente de détection et d'analyse des cybermenaces, réalisée dans le cadre d'un stage de deux mois chez **Golden Digital Edition (GDE)**.

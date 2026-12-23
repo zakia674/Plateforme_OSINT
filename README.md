@@ -83,18 +83,6 @@ Trois modèles spécialisés sont intégrés à la plateforme pour l'évaluation
 
 Les autres types d'indicateurs (hash, e-mail, nom d'utilisateur et numéro de téléphone) sont analysés à travers les sources OSINT.
 
-### Performances des modèles
-
-Résultats obtenus sur les jeux de test (Holdout) :
-
-| Modèle                | ROC-AUC | F1-score | Recall malveillant | Balanced Accuracy |
-| --------------------- | ------: | -------: | -----------------: | ----------------: |
-| IP – XGBoost          |  0.7837 |   0.5573 |             0.8461 |            0.6203 |
-| Domaine – Extra Trees |  0.9237 |   0.8569 |             0.8381 |            0.8580 |
-| URL – XGBoost         |  0.9868 |   0.9402 |             0.9477 |            0.9397 |
-
-**Interprétation :** le modèle URL présente les meilleures performances sur son jeu de test, suivi du modèle Domaine. Le modèle IP présente certaines limites de généralisation, notamment dans la reconnaissance des adresses bénignes.
-
 ### Fusion OSINT et Machine Learning
 
 Les résultats des analyses OSINT et des prédictions ML sont combinés à l'aide d'une matrice de décision comprenant 16 combinaisons possibles.
@@ -343,55 +331,8 @@ http://localhost:5173
 Pour les commandes complémentaires et les vérifications, consulter le fichier `LANCEMENT.md`.
 
 
-## 📁 Organisation du projet
 
-```text
-Plateforme_OSINT/
-│
-├── backend/              # API et logique métier
-├── frontend/             # Interface web
-├── data/                 # Données et ressources du projet
-├── docker/               # Configuration Docker
-├── docs/
-│   └── screenshots/      # Captures d'écran de la plateforme
-│
-├── .env.example          # Exemple de configuration
-├── .gitignore
-├── requirements.txt      # Dépendances Python
-├── LANCEMENT.md          # Instructions de démarrage
-└── README.md
-```
 
-## ⚠️ Limites et précautions
-
-- Les résultats dépendent de la disponibilité et des quotas des sources OSINT externes.
-- Une source indisponible ne signifie pas automatiquement qu'un indicateur est bénin.
-- Les performances des modèles varient selon le type d'indicateur.
-- Le modèle IP présente des limites de généralisation qui doivent être prises en compte.
-- La plateforme repose sur une approche OSINT passive et ne réalise pas de scan actif des infrastructures tierces.
-- Les résultats constituent une aide à l'investigation et doivent être interprétés avec discernement.
-
-## 🚀 Perspectives d'amélioration
-
-- Améliorer la généralisation du modèle IP.
-- Enrichir les jeux de données d'entraînement.
-- Intégrer de nouvelles sources OSINT.
-- Améliorer les mécanismes de fusion et d'évaluation du risque.
-- Étendre les capacités de monitoring et de Threat Intelligence.
-
-## 👩‍💻 Réalisation du projet
-
-**Réalisé par :** Zakia ELWAFIK
-
-**Organisme d'accueil :** Golden Digital Edition (GDE)
-
-**Établissement :** École Nationale Supérieure d'Intelligence Artificielle et Sciences des Données (ENSIASD) – Taroudant
-
-**Filière :** Sécurité IT et Confiance Numérique
-
-**Période de stage :** 01/07/2026 – 31/08/2026
-
-**Année universitaire :** 2026–2027
 
 ---
 
